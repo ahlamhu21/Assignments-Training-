@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fefeff;
+            margin: 0;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #6c3cd5;
+        }
+
+        #taskInput {
+            padding: 12px;
+            width: 250px;
+            border: 1px solid #c1a0c5;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 0;
+            background-color: #805AD5;
+            color: white;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #6543ad;
+        }
+
+        #message {
+            color: #805AD5;
+            font-size: 15px;
+            margin-top: 20px;
+        }
+
+        #taskList {
+            background-color: #a49ecb;
+            color: white;
+            padding: 20px;
+            margin-top: 20px;
+            min-height: 100px;
+        }
+
+        #taskList li{
+            background-color: #50496f;
+            padding: 12px;
+            margin: 10px 0;
+            list-style-position: inside;
+            cursor: pointer;
+        }
+
+        
+        #taskList li.selected {
+            border: 2px solid #b6a1df;
+            background-color: #7844e9;
+        }
+
+     
+        #taskList li.completed {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>To Do List</h1>
+
+    <input
+        type="text"
+        id="taskInput"
+        placeholder="Enter a new task"
+    >
+
+    <button type="button" id="addButton">Add</button>
+
+    <button type="button" id="completeButton">Mark Completed</button>
+
+    <button type="button" id="deleteButton">Delete</button>
+
+    <button type="button" id="clearButton">Clear</button>
+
+    <p id="message">Hi there!! Add your first task.</p>
+
+    <ul id="taskList"></ul>
+
+    <script>
+
+   
+        const taskInput = document.getElementById("taskInput");
+        const addButton = document.getElementById("addButton");
+        const completeButton = document.getElementById("completeButton");
+        const deleteButton = document.getElementById("deleteButton");
+        const clearButton = document.getElementById("clearButton");
+        const taskList = document.getElementById("taskList");
+        const message = document.getElementById("message");
+
+
+    
+        addButton.addEventListener("click", function() {
+
+            const task = taskInput.value.trim();
+
+            if (task === "") {
+                message.innerHTML = "Please enter a task!";
+                return;
+            }
+
+            if (task.length > 25) {
+                message.innerHTML = "Task cannot be longer than 25 characters!";
+                return;
+            }
+
+            const ta = document.createElement("li");
+
+            ta.innerHTML = task;
+
+            
+            ta.addEventListener("click", function() {
+
+                const previousSelected = taskList.querySelector(".selected");
+
+                if (previousSelected !== null) {
+                    previousSelected.classList.remove("selected");
+                }
+
+                ta.classList.add("selected");
+
+                message.innerHTML = "Task selected: " + task;
+
+            });
+
+            taskList.appendChild(ta);
+
+            taskInput.value = "";
+
+            message.innerHTML = "Task added successfully!";
+
+        });
+
+
+        completeButton.addEventListener("click", function() {
+
+            const selectedTask = taskList.querySelector(".selected");
+
+            if (selectedTask === null) {
+                message.innerHTML = "Please select a task first!";
+                return;
+            }
+
+            selectedTask.classList.add("completed");
+
+            message.innerHTML = "Task marked as completed!";
+
+        });
+
+
+        clearButton.addEventListener("click", function() {
+            taskInput.value = "";
+            message.textContent = "Input field cleared!";
+        });
+
+
+
+        deleteButton.addEventListener("click", function() {
+            const selectedTask = taskList.querySelector(".selected");
+            if (selectedTask === null) {
+                message.textContent = "Please select a task to delete!";
+                return;
+            }
+            selectedTask.remove();
+            message.textContent = "Selected task deleted!";
+        });
+
+    </script>
+
+</body>
+</html>
