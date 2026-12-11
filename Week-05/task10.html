@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>User Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        #result { white-space: pre-wrap; margin-top: 16px; }
+        .card { border: 1px solid #ccc; padding: 12px; margin: 10px 0; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <h1>User Dashboard</h1>
+    <input id="userId" type="number" min="1" max="10" value="1">
+<button id="dashboardButton" onclick="showDashboard()">Show Dashboard</button>
+    <div id="result"></div>
+    <script>
+async function fetchJSON(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+}
+async function showDashboard() {
+    const id = Number(document.getElementById("userId").value);
+    const result = document.getElementById("result");
+    const button = document.getElementById("dashboardButton");
+    if (!Number.isInteger(id) || id < 1 || id > 10) {
+        result.textContent = "Enter a user ID from 1 to 10.";
+        return;
+    }
+    const base = "https://jsonplaceholder.typicode.com";
+    const userURL = `${base}/users/${id}`;
+    const postsURL = `${base}/posts?userId=${id}`;
+    const todosURL = `${base}/todos?userId=${id}`;
+    result.textContent = "Loading...";
+    button.disabled = true;
+    try {
+        console.time("Parallel");
+        let data;
+        try {
+            data = await Promise.all([fetchJSON(userURL), fetchJSON(postsURL), fetchJSON(todosURL)]);
+        } finally {
+            console.timeEnd("Parallel");
+        }
+        const [user, posts, todos] = data;
+        const completed = todos.filter(todo => todo.completed).length;
+        const titles = posts.slice(0, 3).map(post => post.title).join("\n");
+        const summary = `Name: ${user.name}\nCompany: ${user.company.name}\nPosts: ${posts.length}\nFirst three posts:\n${titles}\nTodos: ${completed} of ${todos.length} completed`;
+        result.textContent = summary;
+        console.log(summary);
+        console.time("Sequential");
+        try {
+            await fetchJSON(userURL);
+            await fetchJSON(postsURL);
+            await fetchJSON(todosURL);
+        } finally {
+            console.timeEnd("Sequential");
+        }
+      
+    } catch (error) {
+        result.textContent = `Request failed: ${error.message}`;
+        console.log(error.message);
+    } finally {
+        button.disabled = false;
+    }
+}
+</script>
+</body>
+</html>
