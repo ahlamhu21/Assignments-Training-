@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Registration · Clean Form</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f5f7fb;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            padding: 2rem 2.2rem;
+            border-radius: 24px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #1a2639;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .subhead {
+            color: #5c6f87;
+            font-size: 0.98rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #3b82f6;
+            padding-left: 1rem;
+            background: #f0f7ff;
+            border-radius: 0 8px 8px 0;
+            line-height: 1.4;
+            padding: 0.8rem 1rem;
+        }
+
+        fieldset {
+            border: 1px solid #e2e9f2;
+            border-radius: 18px;
+            padding: 1.8rem 1.6rem 1.6rem;
+            margin-bottom: 2rem;
+            background: #ffffff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.01);
+        }
+
+        legend {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #1e2b3f;
+            padding: 0 0.6rem;
+            background: white;
+            border-radius: 30px;
+            display: inline-block;
+            margin-left: -0.2rem;
+            letter-spacing: -0.01em;
+        }
+
+        label {
+            font-weight: 500;
+            color: #2e3f57;
+            font-size: 0.94rem;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        input, select, textarea {
+            font-family: inherit;
+            font-size: 0.94rem;
+            padding: 0.7rem 1rem;
+            border: 1.5px solid #d9e2ed;
+            border-radius: 14px;
+            background: white;
+            transition: 0.15s ease;
+            width: 100%;
+            max-width: 380px;
+            display: block;
+            color: #1e2b3f;
+        }
+
+        
+        input[type="radio"],
+        input[type="checkbox"] {
+            display: inline-block;
+            width: auto;
+            max-width: none;
+            margin-right: 6px;
+            accent-color: #3b82f6;
+            transform: scale(1.05);
+            vertical-align: middle;
+            border-radius: 4px;
+            padding: 0;
+            border: none;
+        }
+
+        input[type="radio"] {
+            margin-left: 4px;
+        }
+
+        
+        .inline-label {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 1.5rem;
+            font-weight: 400;
+            color: #1e2b3f;
+            gap: 4px;
+        }
+
+        
+        input[type="color"] {
+            width: 70px;
+            height: 48px;
+            padding: 6px;
+            cursor: pointer;
+            border-radius: 16px;
+        }
+
+        input[type="file"] {
+            background: #f8fafd;
+            padding: 0.6rem;
+            font-size: 0.9rem;
+            border: 1.5px dashed #b9c8dd;
+            max-width: 380px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            max-width: 300px;
+            accent-color: #3b82f6;
+            padding: 0;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 3px solid #bfdbfe;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+        }
+
+        
+        small {
+            color: #6b7b90;
+            font-size: 0.82rem;
+            display: block;
+            margin-top: 6px;
+        }
+
+        .required-hint {
+            color: #b91c1c;
+            font-size: 0.85rem;
+            margin-left: 6px;
+            font-weight: 500;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e2e9f2;
+            margin: 1.5rem 0;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: flex-start;
+            align-items: center;
+            margin-top: 1.2rem;
+        }
+
+        button {
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            transition: 0.15s;
+            letter-spacing: 0.01em;
+            background: white;
+            border: 1.5px solid transparent;
+        }
+
+        button[type="submit"] {
+            background: #1e2b3f;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        button[type="submit"]:hover {
+            background: #111b2b;
+            transform: translateY(-1px);
+        }
+
+        button[type="reset"] {
+            background: #f1f5f9;
+            color: #2e3f57;
+            border-color: #d0ddeb;
+        }
+
+        button[type="reset"]:hover {
+            background: #e6edf6;
+            border-color: #b9c8dd;
+        }
+
+        
+        .confirm-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 2rem 0 1rem;
+            padding: 0.8rem 1.2rem;
+            background: #f9fcff;
+            border-radius: 60px;
+            border: 1px solid #e2e9f2;
+            width: fit-content;
+        }
+
+        .confirm-line input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin: 0;
+        }
+
+        .confirm-line span {
+            font-size: 0.95rem;
+            color: #1e2b3f;
+        }
+
+        
+        .fieldset-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem 1.8rem;
+            align-items: center;
+            margin-top: 0.4rem;
+        }
+
+        .checkbox-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 400;
+            margin-bottom: 0;
+            cursor: pointer;
+            color: #1e2b3f;
+        }
+
+        
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.8rem 1.5rem;
+            margin-top: 0.2rem;
+        }
+
+        .radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 400;
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+        
+        @media (max-width: 600px) {
+            .form-container {
+                padding: 1.5rem;
+            }
+            fieldset {
+                padding: 1.2rem 1rem;
+            }
+            input, select, textarea {
+                max-width: 100%;
+            }
+            .button-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            button {
+                justify-content: center;
+                text-align: center;
+            }
+            .confirm-line {
+                width: 100%;
+            }
+        }
+
+        
+        .required-star {
+            color: #d14545;
+            font-weight: 600;
+            margin-left: 3px;
+        }
+
+        
+        fieldset {
+            min-width: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h1>Employee Registration</h1>
+    <div class="subhead">Please complete the form to register a new employee.</div>
+
+    <form>
+        
+        <fieldset>
+            <legend>Personal Information</legend>
+            <div class="fieldset-inner">
+                <div>
+                    <label for="fname">First Name <span class="required-star">*</span></label>
+                    <input type="text" id="fname" name="fname" required placeholder="e.g. Aarav">
+                </div>
+                <div>
+                    <label for="lname">Last Name <span class="required-star">*</span></label>
+                    <input type="text" id="lname" name="lname" required placeholder="e.g. Sharma">
+                </div>
+                <div>
+                    <label for="datebirth">Date of Birth <span class="required-star">*</span></label>
+                    <input type="date" id="datebirth" name="datebirth" required>
+                </div>
+                <div>
+                    <label>Gender <span class="required-star">*</span></label>
+                    <div class="radio-group">
+                        <label class="inline-label"><input type="radio" name="gender" value="Male" required> Male</label>
+                        <label class="inline-label"><input type="radio" name="gender" value="Female"> Female</label>
+                        <label class="inline-label"><input type="radio" name="gender" value="Other"> Other</label>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Contact Information</legend>
+            <div class="fieldset-inner">
+                <div>
+                    <label for="email">Email Address <span class="required-star">*</span></label>
+                    <input type="email" id="email" name="email" required placeholder="name@company.com">
+                </div>
+                <div>
+                    <label for="mobile">Mobile Number <span class="required-star">*</span></label>
+                    <input type="tel" id="mobile" name="mobile" placeholder="10-digit number" required>
+                </div>
+                <div>
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" rows="3" placeholder="Street, building, etc."></textarea>
+                </div>
+                <div>
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city" placeholder="Mumbai">
+                </div>
+                <div>
+                    <label for="postalcode">Postal Code</label>
+                    <input type="text" id="postalcode" name="postalcode" placeholder="6-digit PIN">
+                </div>
+            </div>
+        </fieldset>
+
+        
+        <fieldset>
+            <legend>Employment Information</legend>
+            <div class="fieldset-inner">
+                <div>
+                    <label for="empid">Employee ID <span class="required-star">*</span></label>
+                    <input type="text" id="empid" name="empid" required placeholder="EMP-2025-001">
+                </div>
+                <div>
+                    <label for="department">Department <span class="required-star">*</span></label>
+                    <select id="department" name="department" required>
+                        <option value="">-- Select Department --</option>
+                        <option>IT</option>
+                        <option>HR</option>
+                        <option>Finance</option>
+                        <option>Marketing</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="designation">Designation <span class="required-star">*</span></label>
+                    <input type="text" id="designation" name="designation" required placeholder="Software Engineer">
+                </div>
+                <div>
+                    <label for="joiningdate">Date of Joining <span class="required-star">*</span></label>
+                    <input type="date" id="joiningdate" name="joiningdate" required>
+                </div>
+                <div>
+                    <label for="salary">Annual Salary (₹)</label>
+                    <input type="number" id="salary" name="salary" placeholder="e.g. 850000">
+                </div>
+                <div>
+                    <label for="employment">Employment Type <span class="required-star">*</span></label>
+                    <select id="employment" name="employment" required>
+                        <option value="">-- Select Type --</option>
+                        <option>Full-Time</option>
+                        <option>Part-Time</option>
+                        <option>Contract</option>
+                    </select>
+                </div>
+            </div>
+        </fieldset>
+
+       
+        <fieldset>
+            <legend>Additional Details</legend>
+            <div class="fieldset-inner">
+                <div>
+                    <label for="photo">Upload Employee Photo</label>
+                    <input type="file" id="photo" name="photo" accept="image/*">
+                    <small>Choose an image file (JPEG, PNG)</small>
+                </div>
+                <div>
+                    <label for="color">Preferred ID Card Colour</label>
+                    <input type="color" id="color" name="color" value="#3b82f6">
+                </div>
+                <div>
+                    <label for="experience">Years of Experience</label>
+                    <input type="range" id="experience" name="experience" min="0" max="20" value="2">
+                    <small>Slide to select (0–20 years)</small>
+                </div>
+                <div>
+                    <label>Skills</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="skills" value="Java"> Java</label>
+                        <label><input type="checkbox" name="skills" value="Python"> Python</label>
+                        <label><input type="checkbox" name="skills" value="React"> React</label>
+                        <label><input type="checkbox" name="skills" value="SQL"> SQL</label>
+                        <label><input type="checkbox" name="skills" value="Cloud"> Cloud</label>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+        <div class="confirm-line">
+            <input type="checkbox" id="confirm" name="confirm" required>
+            <span>I confirm that the information provided is correct. <span class="required-star">*</span></span>
+        </div>
+
+        <div class="button-group">
+            <button type="reset">Clear Form</button>
+            <button type="submit">Register Employee</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>
+
+    
